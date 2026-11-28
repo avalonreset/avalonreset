@@ -42,7 +42,7 @@ def main() -> int:
             raise SystemExit(f"FAIL: Em-dash or en-dash in {svg_path.relative_to(root)}")
         ET.fromstring(text)
 
-    expected_min_x = ("0", "-3", "-6", "-9")
+    expected_min_x = ("0", "-2", "-4", "-6")
     module_refs = [
         r for r in re.findall(r'src="(assets/cards/(?:r\d+/)?legends-[^"?]+\.svg)', readme)
         if not r.endswith(("-spec.svg", "-repo.svg"))
@@ -51,7 +51,7 @@ def main() -> int:
         raise SystemExit(f"FAIL: expected 24 module card refs, found {len(module_refs)}")
     for idx, rel in enumerate(module_refs):
         vb_match = re.search(r'viewBox="([^"]+)"', (root / rel).read_text(encoding="utf-8"))
-        want = f"{expected_min_x[idx % 4]} -11 223 125"
+        want = f"{expected_min_x[idx % 4]} -7 222 121"
         if not vb_match or vb_match.group(1) != want:
             raise SystemExit(f"FAIL: {rel} column {idx % 4 + 1} viewBox is {vb_match.group(1) if vb_match else None!r}, expected {want!r}")
 

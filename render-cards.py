@@ -26,7 +26,7 @@ from typeset import CAP, EM, FONT, Typesetter, width  # noqa: E402
 root = Path(__file__).resolve().parent
 # Design revision folder. GitHub caches raw images by path and ignores ?v= bumps, so every
 # visual change ships under a new folder: bump REV, git mv the files, rerun.
-REV = "r35"
+REV = "r36"
 cards = root / "assets" / "cards" / REV
 readme_path = root / "README.md"
 BANNER_TEMPLATE = root / "assets" / "banner.svg"  # original art: defs, animation, rail
@@ -40,13 +40,14 @@ SKOOL = "https://www.skool.com/ai-marketing-hub-pro"
 #   head 14 (section headings) / title 12 (card titles) / body 11 (prose) / label 9 (chips, meta, buttons)
 # lowercase label = information; UPPERCASE letter-spaced label = clickable action; an arrow = a link.
 TYPE = {"head": 14, "title": 12, "body": 11, "label": 9}
-# Compact 4-across module card scale (uniform across all cards; fits 28-char titles like
-# legends-ambient-intelligence on one line with symmetric inner margins).
-CARD_TYPE = {"title": 10.5, "body": 10.0, "meta": 8.25, "btn": 8.5}
+# Compact 4-across module card scale (uniform across all cards; tighter 8px square gutters
+# give 194u inner text width so 28-char titles like legends-ambient-intelligence breathe cleanly
+# and body copy reaches 30 chars/line across 4 uniform lines).
+CARD_TYPE = {"title": 10.65, "body": 10.0, "meta": 8.4, "btn": 8.6}
 COLS = 4
-COL_W = 223
-COL_G = 12  # gutter between card bounding boxes (13u = ~12.1px clear space between outer borders)
-CARD_BOX = COL_W - 3 * COL_G // 4  # 214u; card rect spans x=1..213 (width 212u)
+COL_W = 222
+COL_G = 8  # gutter between card bounding boxes (9u = ~8.4px clear space between outer borders)
+CARD_BOX = COL_W - 3 * COL_G // 4  # 216u; card rect spans x=1..215 (width 214u)
 COL_PCT = 24.995
 K_CARD = 829 * (COL_PCT / 100) / COL_W  # px per SVG unit, module cards
 K_WIDE = 829 / 886                       # px per SVG unit, full-width panels
@@ -112,30 +113,30 @@ HANDOFF = f"Set up {GH}/cto-legends and check which modules apply to this worksp
 MODULES_HEAD = "the modules"
 MODULES_NOTE = "each module installs only when a task needs it"
 
-# Module card copy: (category, license, one outcome-first sentence, 4 lines max at 29 chars/line).
+# Module card copy: (category, license, one outcome-first sentence, 4 lines max at 30 chars/line).
 COPY = {
-    "legends-empire": ("foundation", "mit", "Turn your Markdown vault into agent memory with SHA-256 integrity locks and crash-safe writes."),
+    "legends-empire": ("foundation", "mit", "Turn your Markdown vault into durable agent memory with SHA-256 integrity locks and atomic writes."),
     "legends-astro": ("foundation", "mit", "Start greenfield Astro sites, migrate frameworks, publish posts with 301s, and verify dist/ output."),
     "legends-a2ui": ("foundation", "mit", "Validate A2UI v1.0 JSON, upgrade legacy payloads, project CLI data to cards, and preview offline."),
     "legends-hetzner": ("infrastructure", "mit", "Check live Hetzner stock in Germany and Finland, size servers for cost, and preflight every build."),
     "legends-coolify": ("infrastructure", "mit", "Audit your Coolify servers read-only: check containers, deploy queues, env vars, and backup health."),
-    "legends-cloudflare": ("infrastructure", "mit", "Change Cloudflare DNS without surprises: preview each edit, keep proxy settings, confirm it is live."),
+    "legends-cloudflare": ("infrastructure", "mit", "Change Cloudflare DNS without surprises: preview every edit, preserve proxy flags, verify live propagation."),
     "legends-stripe": ("infrastructure", "mit", "Keep Stripe in sync: match Test and Live prices, reconcile fees to the cent, and verify webhooks."),
     "legends-buzz": ("infrastructure", "mit", "Run self-hosted Block Buzz Nostr relays from the command line, with no stateful MCP daemon to babysit."),
     "legends-gohighlevel": ("infrastructure", "mit", "Run GoHighLevel agencies at scale: batch-clone snapshots, X-ray workflows, lock down permissions."),
     "legends-github": ("intelligence", "mit", "Keep repos launch-ready: health audits, verified releases, and topics tuned to search demand."),
     "legends-jev": ("infrastructure", "mit", "Give your agent eyes: hosted OCR, exact pixel coordinates, and storefront sign checks."),
-    "legends-geogrid": ("intelligence", "mit", "Map local Google Maps rankings on a 30-deep circular honeycomb grid with vector PDF reports."),
+    "legends-geogrid": ("intelligence", "mit", "Map local Google Maps rankings on a 30-deep circular honeycomb grid, exported to vector PDFs."),
     "legends-dataforseo": ("intelligence", "mit", "Pull Google SERPs, Maps listings, and keyword volume from DataForSEO, cost previewed first."),
     "legends-firecrawl": ("intelligence", "mit", "Turn JavaScript-heavy sites into clean Markdown with preview-first, bounded Firecrawl crawls."),
-    "legends-grant": ("intelligence", "mit", "Find grants across 56 US jurisdictions and verify every single eligibility rule word for word."),
+    "legends-grant": ("intelligence", "mit", "Find business grants across 56 US jurisdictions and audit every eligibility requirement word for word."),
     "legends-obs": ("studio", "mit", "Drive OBS Studio from your agent: scene switching, encoder checks, profile backups, and test clips."),
     "legends-seedance": ("studio", "mit", "Prep Seedance 2.0 and 2.5 edits: lint prompts, build inpaint masks, composite plates, retime frames."),
-    "legends-captions": ("studio", "mit", "Word-by-word subtitles timed by forced alignment, with tech terms and acronyms spelled right."),
+    "legends-captions": ("studio", "mit", "Burn word-by-word subtitles timed by forced alignment, with tech terms and acronyms spelled right."),
     "legends-capcut": ("studio", "mit", "Compile CapCut Desktop timelines, surgically patch scenes, render storyboards, and audit pacing."),
     "legends-youtube": ("studio", "mit", "Run YouTube channels, pull paced yt-dlp archives, cut clips, and freeze private draft uploads."),
     "legends-temporal": ("infrastructure", "mit", "Schedule durable Temporal crons, delayed timers, and module jobs across split worker queues."),
-    "legends-stable-audio-3": ("studio", "apache-2.0", "Make custom instrumental music on your own GPU and blend it into seamless multi-hour mixes."),
+    "legends-stable-audio-3": ("studio", "apache-2.0", "Generate custom instrumental music on your own GPU and blend seamless multi-hour audio mixes."),
     "legends-hyperyap": ("studio", "agpl-3.0", "Push-to-talk dictation that runs offline on your GPU and types into any Windows, macOS, or Linux app."),
     "legends-ambient-intelligence": ("studio", "mit", "Turn voice recorder and meeting audio into clean, structured Markdown notes, fully offline."),
 }
@@ -165,12 +166,12 @@ MODULES = [
 # ---------------------------------------------------------------- geometry
 
 # Column viewBox x-offsets give flush outer edges and symmetric gutters across 4 columns.
-COL_MIN_X = tuple(-i * COL_G // COLS for i in range(COLS))  # (0, -3, -6, -9)
-CARD_R = CARD_BOX - 1  # right stroke center x=213 (card spans x=1..213, width 212u)
-CARD_PAD = 11          # symmetric left/right inner text margin (x=12..202, 190u wide)
-BODY_TOP, BODY_BOTTOM = -11, 114  # 13u (~12.1px) row gap matches horizontal gutter; bottom is the seam
+COL_MIN_X = tuple(-i * COL_G // COLS for i in range(COLS))  # (0, -2, -4, -6)
+CARD_R = CARD_BOX - 1  # right stroke center x=215 (card spans x=1..215, width 214u)
+CARD_PAD = 10          # symmetric left/right inner text margin (x=11..205, 194u wide)
+BODY_TOP, BODY_BOTTOM = -7, 114  # 9u (~8.4px) row gap matches horizontal gutter; bottom is the seam
 FOOT_H = 28
-SPLIT = (1 + CARD_R) // 2  # 107: exact center of card x=1..213
+SPLIT = (1 + CARD_R) // 2  # 108: exact center of card x=1..215
 BORDER = 'stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"'
 HAIR = 'stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"'
 CHIP = 'fill="#090a0e" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1"'
