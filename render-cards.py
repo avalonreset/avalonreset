@@ -26,7 +26,7 @@ from typeset import CAP, EM, FONT, Typesetter, width  # noqa: E402
 root = Path(__file__).resolve().parent
 # Design revision folder. GitHub caches raw images by path and ignores ?v= bumps, so every
 # visual change ships under a new folder: bump REV, git mv the files, rerun.
-REV = "r33"
+REV = "r34"
 cards = root / "assets" / "cards" / REV
 readme_path = root / "README.md"
 BANNER_TEMPLATE = root / "assets" / "banner.svg"  # original art: defs, animation, rail
@@ -40,12 +40,20 @@ SKOOL = "https://www.skool.com/ai-marketing-hub-pro"
 #   head 14 (section headings) / title 12 (card titles) / body 11 (prose) / label 9 (chips, meta, buttons)
 # lowercase label = information; UPPERCASE letter-spaced label = clickable action; an arrow = a link.
 TYPE = {"head": 14, "title": 12, "body": 11, "label": 9}
-K_CARD = 829 * 0.3333 / 303  # px per SVG unit, module cards
-K_WIDE = 829 / 886           # px per SVG unit, full-width panels
+# Compact 4-across module card scale (uniform across all cards; fits 28-char titles like
+# legends-ambient-intelligence on one line with symmetric inner margins).
+CARD_TYPE = {"title": 10.5, "body": 10.0, "meta": 8.25, "btn": 8.5}
+COLS = 4
+COL_W = 223
+COL_G = 12  # gutter between card bounding boxes (13u = ~12.1px clear space between outer borders)
+CARD_BOX = COL_W - 3 * COL_G // 4  # 214u; card rect spans x=1..213 (width 212u)
+COL_PCT = 24.995
+K_CARD = 829 * (COL_PCT / 100) / COL_W  # px per SVG unit, module cards
+K_WIDE = 829 / 886                       # px per SVG unit, full-width panels
 
 
-def u(role: str, k: float) -> float:
-    return round(TYPE[role] / k, 2)
+def u(role: str, k: float, table: dict = TYPE) -> float:
+    return round(table[role] / k, 2)
 
 
 def wrap(text: str, size: float, width_u: float, lines: int) -> list:
@@ -104,32 +112,32 @@ HANDOFF = f"Set up {GH}/cto-legends and check which modules apply to this worksp
 MODULES_HEAD = "the modules"
 MODULES_NOTE = "each module installs only when a task needs it"
 
-# Module card copy: (category, license, one outcome-first sentence, 3 lines max).
+# Module card copy: (category, license, one outcome-first sentence, 4 lines max at 29 chars/line).
 COPY = {
     "legends-empire": ("foundation", "mit", "Turn your Markdown vault into agent memory with SHA-256 integrity locks and crash-safe writes."),
-    "legends-astro": ("foundation", "mit", "Start greenfield Astro sites, migrate frameworks, publish posts with 301s, and verify dist/."),
+    "legends-astro": ("foundation", "mit", "Start greenfield Astro sites, migrate frameworks, publish posts with 301s, and verify dist/ output."),
     "legends-a2ui": ("foundation", "mit", "Validate A2UI v1.0 JSON, upgrade legacy payloads, project CLI data to cards, and preview offline."),
     "legends-hetzner": ("infrastructure", "mit", "Check live Hetzner stock in Germany and Finland, size servers for cost, and preflight every build."),
-    "legends-coolify": ("infrastructure", "mit", "Audit your Coolify servers read-only: containers, deploy queues, env keys, and backups."),
+    "legends-coolify": ("infrastructure", "mit", "Audit your Coolify servers read-only: check containers, deploy queues, env vars, and backup health."),
     "legends-cloudflare": ("infrastructure", "mit", "Change Cloudflare DNS without surprises: preview each edit, keep proxy settings, confirm it is live."),
     "legends-stripe": ("infrastructure", "mit", "Keep Stripe in sync: match Test and Live prices, reconcile fees to the cent, and verify webhooks."),
-    "legends-buzz": ("infrastructure", "mit", "Run self-hosted Block Buzz Nostr relays from the command line, with no MCP daemon to babysit."),
+    "legends-buzz": ("infrastructure", "mit", "Run self-hosted Block Buzz Nostr relays from the command line, with no stateful MCP daemon to babysit."),
     "legends-gohighlevel": ("infrastructure", "mit", "Run GoHighLevel agencies at scale: batch-clone snapshots, X-ray workflows, lock down permissions."),
     "legends-github": ("intelligence", "mit", "Keep repos launch-ready: health audits, verified releases, and topics tuned to search demand."),
     "legends-jev": ("infrastructure", "mit", "Give your agent eyes: hosted OCR, exact pixel coordinates, and storefront sign checks."),
     "legends-geogrid": ("intelligence", "mit", "Map local Google Maps rankings on a 30-deep circular honeycomb grid with vector PDF reports."),
     "legends-dataforseo": ("intelligence", "mit", "Pull Google SERPs, Maps listings, and keyword volume from DataForSEO, cost previewed first."),
     "legends-firecrawl": ("intelligence", "mit", "Turn JavaScript-heavy sites into clean Markdown with preview-first, bounded Firecrawl crawls."),
-    "legends-grant": ("intelligence", "mit", "Find grants across 56 US jurisdictions and check every eligibility rule word for word."),
+    "legends-grant": ("intelligence", "mit", "Find grants across 56 US jurisdictions and verify every single eligibility rule word for word."),
     "legends-obs": ("studio", "mit", "Drive OBS Studio from your agent: scene switching, encoder checks, profile backups, and test clips."),
     "legends-seedance": ("studio", "mit", "Prep Seedance 2.0 and 2.5 edits: lint prompts, build inpaint masks, composite plates, retime frames."),
     "legends-captions": ("studio", "mit", "Word-by-word subtitles timed by forced alignment, with tech terms and acronyms spelled right."),
     "legends-capcut": ("studio", "mit", "Compile CapCut Desktop timelines, surgically patch scenes, render storyboards, and audit pacing."),
-    "legends-youtube": ("studio", "mit", "Run YouTube channels, pull paced yt-dlp video archives, cut clips, and freeze private drafts."),
+    "legends-youtube": ("studio", "mit", "Run YouTube channels, pull paced yt-dlp archives, cut clips, and freeze private draft uploads."),
     "legends-temporal": ("infrastructure", "mit", "Schedule durable Temporal crons, delayed timers, and module jobs across split worker queues."),
     "legends-stable-audio-3": ("studio", "apache-2.0", "Make custom instrumental music on your own GPU and blend it into seamless multi-hour mixes."),
     "legends-hyperyap": ("studio", "agpl-3.0", "Push-to-talk dictation that runs offline on your GPU and types into any Windows, macOS, or Linux app."),
-    "legends-ambient-intelligence": ("studio", "mit", "Turn voice recorder and meeting audio into structured Markdown notes, entirely offline."),
+    "legends-ambient-intelligence": ("studio", "mit", "Turn voice recorder and meeting audio into clean, structured Markdown notes, fully offline."),
 }
 
 MODULES = [
@@ -156,13 +164,13 @@ MODULES = [
 
 # ---------------------------------------------------------------- geometry
 
-# Column viewBox x-offsets give flush outer edges and symmetric gutters.
-COL_W = 303
-COL_MIN_X = (0, (292 - COL_W) / 2, 292 - COL_W)
-COL_PCT = 33.33
-BODY_TOP, BODY_BOTTOM = -16, 110  # top margin separates card rows; bottom is the seam
-FOOT_H = 30
-SPLIT = 146  # card spans x=1..291
+# Column viewBox x-offsets give flush outer edges and symmetric gutters across 4 columns.
+COL_MIN_X = tuple(-i * COL_G // COLS for i in range(COLS))  # (0, -3, -6, -9)
+CARD_R = CARD_BOX - 1  # right stroke center x=213 (card spans x=1..213, width 212u)
+CARD_PAD = 11          # symmetric left/right inner text margin (x=12..202, 190u wide)
+BODY_TOP, BODY_BOTTOM = -11, 114  # 13u (~12.1px) row gap matches horizontal gutter; bottom is the seam
+FOOT_H = 28
+SPLIT = (1 + CARD_R) // 2  # 107: exact center of card x=1..213
 BORDER = 'stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"'
 HAIR = 'stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"'
 CHIP = 'fill="#090a0e" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1"'
@@ -530,26 +538,33 @@ def render_overview() -> str:
 
 def render_module(name: str, col: int) -> tuple:
     m = COL_MIN_X[col]
-    edge = f"M1 {BODY_BOTTOM} V6.5 A4 4 0 0 1 5 2.5 H287 A4 4 0 0 1 291 6.5 V{BODY_BOTTOM}"
+    x_l, x_r = 1 + CARD_PAD, CARD_R - CARD_PAD  # 12..202 (190u text column)
+    text_w = x_r - x_l
+    edge = f"M1 {BODY_BOTTOM} V6.5 A4 4 0 0 1 5 2.5 H{CARD_R - 4} A4 4 0 0 1 {CARD_R} 6.5 V{BODY_BOTTOM}"
     frame = (
-        '  <!-- seam-v3 -->\n'
+        '  <!-- seam-v4 -->\n'
         '  <defs>\n'
-        '    <linearGradient id="sheen" x1="0" y1="2.5" x2="0" y2="108" gradientUnits="userSpaceOnUse">'
+        f'    <linearGradient id="sheen" x1="0" y1="2.5" x2="0" y2="{BODY_BOTTOM - 2}" gradientUnits="userSpaceOnUse">'
         '<stop offset="0" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/></linearGradient>\n'
-        '    <linearGradient id="edge" x1="0" y1="2.5" x2="0" y2="108" gradientUnits="userSpaceOnUse">'
+        f'    <linearGradient id="edge" x1="0" y1="2.5" x2="0" y2="{BODY_BOTTOM - 2}" gradientUnits="userSpaceOnUse">'
         '<stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.09"/></linearGradient>\n'
         '  </defs>\n'
-        '  <rect x="1" y="2.5" width="290" height="130" rx="4" fill="#000000"/>\n'
+        f'  <rect x="1" y="2.5" width="{CARD_R - 1}" height="{BODY_BOTTOM + 20}" rx="4" fill="#000000"/>\n'
         f'  <path d="{edge} Z" fill="url(#sheen)"/>\n'
         f'  <path d="{edge}" fill="none" stroke="url(#edge)" stroke-width="1"/>\n'
     )
     cat, lic, desc = COPY[name]
     t = Typesetter()
-    ti, lb, bd = u("title", K_CARD), u("label", K_CARD), u("body", K_CARD)
-    body = t.run(14, 25, ti, name, "#ffffff", "700")
-    body += t.run(14, 40, lb, f"{cat} · {lic}", "#a1a1aa", "600")
-    for i, line in enumerate(wrap(desc, bd, 278 - 14, 3)):
-        body += t.run(14, 60 + 17 * i, bd, line, "#a1a1aa")
+    ti = u("title", K_CARD, CARD_TYPE)
+    mt = u("meta", K_CARD, CARD_TYPE)
+    bd = u("body", K_CARD, CARD_TYPE)
+    bt = u("btn", K_CARD, CARD_TYPE)
+    if width(name, ti) > text_w + 0.5:
+        raise SystemExit(f"FAIL: title {name!r} overflows card width ({width(name, ti):.1f}u > {text_w}u)")
+    body = t.run(x_l, 23, ti, name, "#ffffff", "700")
+    body += t.run(x_l, 36, mt, f"{cat} · {lic}", "#a1a1aa", "600")
+    for i, line in enumerate(wrap(desc, bd, text_w, 4)):
+        body += t.run(x_l, 54 + 15.5 * i, bd, line, "#a1a1aa")
     (cards / f"{name}.svg").write_text(
         svg(f"{m:g} {BODY_TOP} {COL_W} {BODY_BOTTOM - BODY_TOP}", frame + body, t), encoding="utf-8")
 
@@ -559,15 +574,15 @@ def render_module(name: str, col: int) -> tuple:
     left = (
         f'  <path d="M1 0 V{b - 4} A4 4 0 0 0 5 {b} H{SPLIT} V0 Z" fill="#000000"/>\n'
         f'  <path d="M1 0 V{b - 4} A4 4 0 0 0 5 {b} H{SPLIT}" fill="none" {BORDER}/>\n'
-        f'  <line x1="14" y1="0.5" x2="{SPLIT}" y2="0.5" {HAIR}/>\n'
-        + button(tl, (1 + SPLIT) / 2, 18.6, "#ff0000", "ENGINEERING SPEC →", lb)
+        f'  <line x1="{x_l}" y1="0.5" x2="{SPLIT}" y2="0.5" {HAIR}/>\n'
+        + button(tl, (1 + SPLIT) / 2, 17.5, "#ff0000", "TECH SPEC →", bt)
     )
     right = (
-        f'  <path d="M{SPLIT} 0 V{b} H287 A4 4 0 0 0 291 {b - 4} V0 Z" fill="#000000"/>\n'
-        f'  <path d="M{SPLIT} {b} H287 A4 4 0 0 0 291 {b - 4} V0" fill="none" {BORDER}/>\n'
-        f'  <line x1="{SPLIT}" y1="0.5" x2="278" y2="0.5" {HAIR}/>\n'
-        f'  <line x1="{SPLIT + 0.5}" y1="9" x2="{SPLIT + 0.5}" y2="21" {HAIR}/>\n'
-        + button(tr, (SPLIT + 291) / 2, 18.6, "#d4d4d8", "GITHUB README ↗", lb)
+        f'  <path d="M{SPLIT} 0 V{b} H{CARD_R - 4} A4 4 0 0 0 {CARD_R} {b - 4} V0 Z" fill="#000000"/>\n'
+        f'  <path d="M{SPLIT} {b} H{CARD_R - 4} A4 4 0 0 0 {CARD_R} {b - 4} V0" fill="none" {BORDER}/>\n'
+        f'  <line x1="{SPLIT}" y1="0.5" x2="{x_r}" y2="0.5" {HAIR}/>\n'
+        f'  <line x1="{SPLIT + 0.5}" y1="8" x2="{SPLIT + 0.5}" y2="20" {HAIR}/>\n'
+        + button(tr, (SPLIT + CARD_R) / 2, 17.5, "#d4d4d8", "README ↗", bt)
     )
     (cards / f"{name}-spec.svg").write_text(svg(f"{m:g} 0 {left_w:g} {FOOT_H}", left, tl), encoding="utf-8")
     (cards / f"{name}-repo.svg").write_text(svg(f"{SPLIT} 0 {right_w:g} {FOOT_H}", right, tr), encoding="utf-8")
@@ -772,28 +787,28 @@ def cards_block(widths: dict) -> str:
     out.append("  " + img("", "modules-heading.svg", "100%", "the modules: on-demand open-source CLI modules for sovereign business infrastructure and operational ontology, each one installs only when a task needs it") + "<!--\n  -->"
                + img(f"{GH}/cto-legends#development-contributing-and-license", "ecosystem-separator.svg", "100%", "license: open source (MIT core; legends-stable-audio-3 is Apache-2.0, legends-hyperyap is AGPL-3.0)"))
     lic_fmt = {"mit": "MIT", "apache-2.0": "Apache-2.0", "agpl-3.0": "AGPL-3.0"}
-    for r in range(0, len(MODULES), 3):
-        trio = MODULES[r:r + 3]
+    for r in range(0, len(MODULES), COLS):
+        row = MODULES[r:r + COLS]
         row_imgs = [
-            img(f"{GH}/{n}", f"{n}.svg", f"{COL_PCT}%", f"{n} ({COPY[n][0]}, {lic_fmt.get(COPY[n][1], COPY[n][1])}): {COPY[n][2]}") for n in trio
+            img(f"{GH}/{n}", f"{n}.svg", f"{COL_PCT}%", f"{n} ({COPY[n][0]}, {lic_fmt.get(COPY[n][1], COPY[n][1])}): {COPY[n][2]}") for n in row
         ]
-        if len(trio) < 3:
-            pad_cols = 3 - len(trio)
+        if len(row) < COLS:
+            pad_cols = COLS - len(row)
             pad_name = f"spacer-{pad_cols}col.svg"
             (cards / pad_name).write_text(
                 f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {COL_W * pad_cols} 1" width="100%"/>\n',
                 encoding="utf-8",
             )
-            row_imgs.append(img("", pad_name, f"{COL_PCT * pad_cols:.2f}%", ""))
+            row_imgs.append(img("", pad_name, f"{COL_PCT * pad_cols:.3f}%", ""))
         out.append("  " + "<!--\n  -->".join(row_imgs))
         btns = []
-        for n in trio:
+        for n in row:
             lw, rw = widths[n]
             btns.append(img(f"{SITE}/modules/{n}", f"{n}-spec.svg", lw, f"ENGINEERING SPEC: {n} specification on cto-legends.com"))
             btns.append(img(f"{GH}/{n}#readme", f"{n}-repo.svg", rw, f"GITHUB README: avalonreset/{n} repository README"))
-        if len(trio) < 3:
-            pad_cols = 3 - len(trio)
-            btns.append(img("", f"spacer-{pad_cols}col.svg", f"{COL_PCT * pad_cols:.2f}%", ""))
+        if len(row) < COLS:
+            pad_cols = COLS - len(row)
+            btns.append(img("", f"spacer-{pad_cols}col.svg", f"{COL_PCT * pad_cols:.3f}%", ""))
         out.append("  " + "<!--\n  -->".join(btns))
     out.append("  " + img(STAR_LIST, "collection-shrine.svg", "100%", shrine_alt))
     out.append("</p>")
@@ -862,7 +877,7 @@ def main() -> int:
     render_banner()
     render_bar()
     overview_alt = render_overview()
-    widths = {n: render_module(n, i % 3) for i, n in enumerate(MODULES)}
+    widths = {n: render_module(n, i % COLS) for i, n in enumerate(MODULES)}
     render_flagship()
     render_modules_heading()
     render_collection_shrine()
