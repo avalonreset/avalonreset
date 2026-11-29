@@ -26,7 +26,7 @@ from typeset import CAP, EM, FONT, Typesetter, width  # noqa: E402
 root = Path(__file__).resolve().parent
 # Design revision folder. GitHub caches raw images by path and ignores ?v= bumps, so every
 # visual change ships under a new folder: bump REV, git mv the files, rerun.
-REV = "r36"
+REV = "r37"
 cards = root / "assets" / "cards" / REV
 readme_path = root / "README.md"
 BANNER_TEMPLATE = root / "assets" / "banner.svg"  # original art: defs, animation, rail
@@ -123,7 +123,7 @@ COPY = {
     "legends-cloudflare": ("infrastructure", "mit", "Change Cloudflare DNS without surprises: preview every edit, preserve proxy flags, verify live propagation."),
     "legends-stripe": ("infrastructure", "mit", "Keep Stripe in sync: match Test and Live prices, reconcile fees to the cent, and verify webhooks."),
     "legends-buzz": ("infrastructure", "mit", "Run self-hosted Block Buzz Nostr relays from the command line, with no stateful MCP daemon to babysit."),
-    "legends-gohighlevel": ("infrastructure", "mit", "Run GoHighLevel agencies at scale: batch-clone snapshots, X-ray workflows, lock down permissions."),
+    "legends-gohighlevel": ("infrastructure", "mit", "Run GoHighLevel sub-accounts and agencies: daily CRM CRUD, snapshot clones, workflow X-rays, and 5-layer locks."),
     "legends-github": ("intelligence", "mit", "Keep repos launch-ready: health audits, verified releases, and topics tuned to search demand."),
     "legends-jev": ("infrastructure", "mit", "Give your agent eyes: hosted OCR, exact pixel coordinates, and storefront sign checks."),
     "legends-geogrid": ("intelligence", "mit", "Map local Google Maps rankings on a 30-deep circular honeycomb grid, exported to vector PDFs."),
