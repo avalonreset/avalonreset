@@ -1,7 +1,7 @@
 <!-- HEADER:START -->
 <p align="left">
   <a href="https://cto-legends.com/home"><img src="assets/cards/r37/banner.svg" width="100%" align="top" alt="cto-legends by Avalon Reset: fractional cto heaven. Sovereign business infrastructure & operational ontology. A crusade against dehumanization by tech entropy." /></a><!--
-  --><a href="https://cto-legends.com/member-portal"><img src="assets/cards/r37/bar-membership.svg" width="100%" align="top" alt="private membership: cto-legends, numbered seats for operators who'd rather own the machine than rent it" /></a><!--
+  --><a href="https://cto-legends.com/member-portal"><img src="assets/cards/r37/bar-membership-heaven.svg" width="100%" align="top" alt="private membership: cto-legends. GOD’S IN HIS HEAVEN, ALL’S RIGHT WITH THE WORLD" /></a><!--
   --><a href="https://github.com/avalonreset/cto-legends"><img src="assets/cards/r37/overview-panel.svg" width="100%" align="top" alt="How cto-legends works: If your AI hands the steps back to you, nothing was delegated. You just got one more thing to babysit. cto-legends is free software that gives your agents real hands, so your only job is to say what you want. 01. you talk: Say it the way you would to your CTO, such as move my DNS to Cloudflare or why did my Stripe fees jump? 02. the agents operate: They find the file, install the right module, run the command and check the result. You touch nothing. 03. you decide: You get back what happened and what it means, not a to-do list. That is business intelligence. Vendor agnostic presets: claude, codex, gemini, grok, muse, deepseek, qwen, glm." /></a>
 </p>
 <!-- HEADER:END -->

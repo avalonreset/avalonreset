@@ -90,7 +90,8 @@ BANNER_ALT = ("cto-legends by Avalon Reset: fractional cto heaven. "
               "Sovereign business infrastructure & operational ontology. "
               "A crusade against dehumanization by tech entropy.")
 
-BAR_TAGLINE = "&lt;--- numbered seats for operators who&apos;d rather own the machine than rent it"  # locked
+BAR_QUOTE = "GOD’S IN HIS HEAVEN, ALL’S RIGHT WITH THE WORLD"  # locked, owner-written (curly U+2019)
+BAR_TAGLINE = f"&lt;--- {BAR_QUOTE}"
 
 OVERVIEW_LEAD = "If your AI hands the steps back to you, nothing was delegated. You just got one more thing to babysit."
 OVERVIEW_REST = "cto-legends is free software that gives your agents real hands, so your only job is to say what you want."
@@ -479,7 +480,7 @@ def render_bar() -> None:
         + chip(t, p_x, 3, p_txt, lb, "chip-bar")
         + t.run(p_x + p_w + 12, 18.4, lb, BAR_TAGLINE, "#ffffff", "600")
     )
-    (cards / "bar-membership.svg").write_text(svg("0 -14.6 886 42.1", body, t), encoding="utf-8")
+    (cards / "bar-membership-heaven.svg").write_text(svg("0 -14.6 886 42.1", body, t), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- overview
@@ -755,7 +756,7 @@ def img(href: str, src: str, width_: str, alt: str) -> str:
 
 def header_block(overview_alt: str) -> str:
     banner_alt = BANNER_ALT
-    bar_alt = "private membership: cto-legends, numbered seats for operators who'd rather own the machine than rent it"
+    bar_alt = f"private membership: cto-legends. {BAR_QUOTE}"
     ov_alt = ("How cto-legends works: If your AI hands the steps back to you, nothing was delegated. "
               "You just got one more thing to babysit. cto-legends is free software that gives your agents real hands, "
               "so your only job is to say what you want. 01. you talk: Say it the way you would to your CTO, such as "
@@ -765,7 +766,7 @@ def header_block(overview_alt: str) -> str:
               "Vendor agnostic presets: claude, codex, gemini, grok, muse, deepseek, qwen, glm.")
     parts = [
         img(f"{SITE}/home", "banner.svg", "100%", banner_alt),
-        img(MEMBERSHIP, "bar-membership.svg", "100%", bar_alt),
+        img(MEMBERSHIP, "bar-membership-heaven.svg", "100%", bar_alt),
         img(f"{GH}/cto-legends", "overview-panel.svg", "100%", ov_alt),
     ]
     return '<p align="left">\n  ' + "<!--\n  -->".join(parts) + "\n</p>"
