@@ -3,7 +3,7 @@
 
 Page story, one job per element:
   banner      what cto-legends is (one line) and what you get
-  community   the community bar (tagline locked, owner-written)
+  membership  the private membership bar (tagline locked, owner-written)
   overview    why it matters and how it works, in three steps
   flagship    start here: the one package you install
   handoff     the copyable agent prompt (the only >_ on the page: it is a paste-into-terminal action)
@@ -34,7 +34,7 @@ BANNER_TEMPLATE = root / "assets" / "banner.svg"  # original art: defs, animatio
 GH = "https://github.com/avalonreset"
 STAR_LIST = "https://github.com/stars/avalonreset/lists/cto-legends"
 SITE = "https://cto-legends.com"
-SKOOL = "https://www.skool.com/ai-marketing-hub-pro"
+MEMBERSHIP = f"{SITE}/member-portal"
 
 # Type scale, in rendered px at GitHub's ~829px README width. Four sizes only:
 #   head 14 (section headings) / title 12 (card titles) / body 11 (prose) / label 9 (chips, meta, buttons)
@@ -90,7 +90,7 @@ BANNER_ALT = ("cto-legends by Avalon Reset: fractional cto heaven. "
               "Sovereign business infrastructure & operational ontology. "
               "A crusade against dehumanization by tech entropy.")
 
-BAR_TAGLINE = "&lt;--- carefully designed to voltron into the world&apos;s greatest agentic digital marketing system"  # locked
+BAR_TAGLINE = "&lt;--- numbered seats for operators who&apos;d rather own the machine than rent it"  # locked
 
 OVERVIEW_LEAD = "If your AI hands the steps back to you, nothing was delegated. You just got one more thing to babysit."
 OVERVIEW_REST = "cto-legends is free software that gives your agents real hands, so your only job is to say what you want."
@@ -446,11 +446,11 @@ def render_banner() -> None:
     (cards / "banner.svg").write_text(out, encoding="utf-8")
 
 
-# ---------------------------------------------------------------- community bar (tagline locked)
+# ---------------------------------------------------------------- private membership bar (tagline locked)
 
 def chip(t: Typesetter, x: float, y: float, body: str, size: float, gid: str) -> str:
     """The one boxed element per row: hairline red frame, a faint red-to-black depth, white bold copy.
-    Shared by the community bar and the separator so the two rows stay one system."""
+    Shared by the membership bar and the separator so the two rows stay one system."""
     w = width(body, size) + 28
     return (
         f'  <defs><linearGradient id="{gid}" x2="0" y2="1"><stop stop-color="#2a0508"/>'
@@ -463,23 +463,23 @@ def chip(t: Typesetter, x: float, y: float, body: str, size: float, gid: str) ->
 
 
 def label(t: Typesetter, x: float, y: float, text: str, size: float, anchor: str = "start") -> str:
-    """Muted key, config style: 'community:' / 'license:'. Never boxed."""
+    """Muted key, config style: 'private membership:' / 'license:'. Never boxed."""
     return t.run(x, y + 15.4, size, f'{text}<tspan fill="#52525b">:</tspan>', "#8b8b94", "600", anchor)
 
 
 def render_bar() -> None:
     t = Typesetter()
     lb = u("label", K_WIDE)
-    k_w = width("community:", lb)
-    p_txt = '<tspan fill="#ffffff">ai-marketing-hub-pro</tspan><tspan fill="#ff0000"> ↗</tspan>'
+    k_w = width("private membership:", lb)
+    p_txt = '<tspan fill="#ffffff">cto-legends</tspan><tspan fill="#ff0000"> ↗</tspan>'
     p_x = 1 + k_w + 8
     p_w = width(p_txt, lb) + 28
     body = (
-        label(t, 1, 3, "community", lb)
+        label(t, 1, 3, "private membership", lb)
         + chip(t, p_x, 3, p_txt, lb, "chip-bar")
         + t.run(p_x + p_w + 12, 18.4, lb, BAR_TAGLINE, "#ffffff", "600")
     )
-    (cards / "bar-community.svg").write_text(svg("0 -14.6 886 42.1", body, t), encoding="utf-8")
+    (cards / "bar-membership.svg").write_text(svg("0 -14.6 886 42.1", body, t), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- overview
@@ -755,7 +755,7 @@ def img(href: str, src: str, width_: str, alt: str) -> str:
 
 def header_block(overview_alt: str) -> str:
     banner_alt = BANNER_ALT
-    bar_alt = "community: ai-marketing-hub-pro on Skool, designed to combine into an agentic digital marketing system"
+    bar_alt = "private membership: cto-legends, numbered seats for operators who'd rather own the machine than rent it"
     ov_alt = ("How cto-legends works: If your AI hands the steps back to you, nothing was delegated. "
               "You just got one more thing to babysit. cto-legends is free software that gives your agents real hands, "
               "so your only job is to say what you want. 01. you talk: Say it the way you would to your CTO, such as "
@@ -765,7 +765,7 @@ def header_block(overview_alt: str) -> str:
               "Vendor agnostic presets: claude, codex, gemini, grok, muse, deepseek, qwen, glm.")
     parts = [
         img(f"{SITE}/home", "banner.svg", "100%", banner_alt),
-        img(SKOOL, "bar-community.svg", "100%", bar_alt),
+        img(MEMBERSHIP, "bar-membership.svg", "100%", bar_alt),
         img(f"{GH}/cto-legends", "overview-panel.svg", "100%", ov_alt),
     ]
     return '<p align="left">\n  ' + "<!--\n  -->".join(parts) + "\n</p>"
